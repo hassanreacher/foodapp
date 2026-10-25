@@ -1,0 +1,29 @@
+{
+  "name": "@nexus/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "cross-env NEXUS_DEV_URL=http://localhost:3000 npm run build && electron .",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "package:win": "electron-builder --win portable"
+  },
+  "dependencies": { "@nexus/core": "0.1.0" },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "cross-env": "^10.1.0",
+    "electron": "39.8.10",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.9.3"
+  },
+  "build": {
+    "appId": "com.nexus.agentplatform",
+    "productName": "Nexus Agent",
+    "directories": { "output": "release" },
+    "files": ["dist/**/*", "package.json", "../../packages/core/dist/**/*", "../../apps/web/out/**/*"],
+    "extraResources": [{ "from": "../web/out", "to": "web" }],
+    "asar": true,
+    "win": { "target": [{ "target": "portable", "arch": ["x64"] }], "artifactName": "Nexus-Agent-${version}-Windows-${arch}.${ext}" }
+  }
+}
